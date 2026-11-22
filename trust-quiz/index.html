@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>安養信託與遺囑信託｜課堂測驗</title>
+<style>
+:root { color-scheme: light; --ink:#162e3a; --muted:#445d69; --teal:#12645e; --line:#c8dbdf; --white:#fff; }
+* { box-sizing:border-box; }
+body { margin:0; background:#f1f7f7; color:var(--ink); font:1rem/1.7 system-ui,"PingFang TC","Microsoft JhengHei",sans-serif; }
+main { width:min(46rem, calc(100% - 2rem)); margin:clamp(1rem,5vw,3rem) auto; }
+header, fieldset, #results { border-radius:1.25rem; }
+header { padding:clamp(1.25rem,5vw,2.3rem); color:#fff; background:#143d49; }
+h1 { font-size:clamp(1.65rem,5vw,2.6rem); line-height:1.25; margin:0 0 1rem; }
+p { margin:.5rem 0; }
+.case { border-left:3px solid #90d9c9; padding-left:1rem; }
+.status { background:#f1f7f7; position:sticky; top:0; z-index:1; padding:.6rem 0; margin:1rem 0; }
+progress { display:block; width:100%; height:.55rem; border:0; accent-color:var(--teal); }
+fieldset { background:white; border:1px solid var(--line); margin:0 0 1.25rem; min-width:0; padding:.75rem clamp(.65rem,3vw,1.25rem) 1rem; scroll-margin-top:5rem; }
+legend { font-weight:750; padding:.3rem .55rem; background:white; border-radius:.45rem; }
+label { display:flex; align-items:baseline; gap:.65rem; padding:.65rem .8rem; border:1px solid var(--line); border-radius:.7rem; margin:.5rem 0; cursor:pointer; }
+label:has(input:checked) { border-color:var(--teal); background:#e2f2ee; }
+input { flex:none; margin:0; accent-color:var(--teal); }
+button { background:var(--teal); color:white; font:inherit; font-weight:700; border:0; padding:.65rem 1.15rem; border-radius:.65rem; cursor:pointer; }
+:focus-visible { outline:3px solid #146b91; outline-offset:3px; }
+#error { color:#9d2820; font-weight:700; }
+#results { background:white; border:1px solid var(--line); padding:clamp(1rem,4vw,1.8rem); }
+h2 { margin:0 0 .5rem; }
+.review { border-top:1px solid var(--line); padding:1rem 0; }
+.review h3 { margin:0 0 .3rem; font-size:1.05rem; }
+.right { color:#12645e; font-weight:700; } .wrong { color:#9d2820; font-weight:700; }
+footer { margin-top:1.35rem; color:var(--muted); } footer a { color:#125560; }
+[hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1 tabindex="-1">安養信託與遺囑信託</h1>
+<p class="case">陳阿姨有 300 萬元存款。她希望生前透過安養信託每月支付 2 萬元照護費，並規劃在身故後，以屆時可交付信託的遺產，分期支付孫女的教育費。</p>
+</header>
+<noscript>請開啟瀏覽器的 JavaScript 功能以使用測驗。</noscript>
+<form id="quiz" novalidate hidden>
+<div class="status"><p id="progress-text" role="status"></p><progress aria-label="作答進度" value="0"></progress></div>
+<p>每題選一個答案。全部作答並送出後，會顯示分數和逐題解析。</p>
+<div id="questions"></div>
+<p id="error" role="alert" hidden></p>
+<button type="submit">送出並看解析</button>
+</form>
+<section id="results" aria-labelledby="score" hidden>
+<h2 id="score" tabindex="-1"></h2>
+<div id="review"></div>
+<button id="retry" type="button">重新作答</button>
+</section>
+<footer>參考資料　<a href="https://www.firstbank.com.tw/sites/fcb/touch/1565693520601">第一銀行遺囑信託</a> · <a href="https://www.trust.org.tw/upload/111112300001.pdf">信託公會遺囑信託範本</a></footer>
+</main>
+<script>
+const questions = [
+  [
+    "安養信託的委託人是誰？",
+    [
+      "受託銀行",
+      "陳阿姨",
+      "孫女",
+      "照護機構"
+    ],
+    1,
+    "陳阿姨用自己的財產設立安養信託，所以是委託人。"
+  ],
+  [
+    "誰負責依安養信託契約管理財產？",
+    [
+      "照護機構",
+      "孫女",
+      "遺囑執行人",
+      "受託銀行"
+    ],
+    3,
+    "與陳阿姨簽約的銀行是受託人，依契約管理財產及辦理給付。"
+  ],
+  [
+    "安養信託的受益人是誰？",
+    [
+      "陳阿姨",
+      "孫女",
+      "受託銀行",
+      "照護機構"
+    ],
+    0,
+    "照護費用於陳阿姨本人，她同時是委託人與受益人，屬於自益信託。"
+  ],
+  [
+    "陳阿姨先交付 200 萬元給銀行，其餘存款仍由自己保管。此時交付的信託財產是多少？",
+    [
+      "100 萬元",
+      "300 萬元",
+      "200 萬元",
+      "每月 2 萬元"
+    ],
+    2,
+    "以實際交付的 200 萬元為準。300 萬元是原本的存款總額，2 萬元是每月給付金額。"
+  ],
+  [
+    "哪一項安養信託給付安排符合案例？",
+    [
+      "身故後才開始，每月支付照護費",
+      "依約定日期開始，每月支付 2 萬元照護費",
+      "從立遺囑當天起，每學期支付學費",
+      "依約定日期開始，一次付清所有照護費"
+    ],
+    1,
+    "生前的照護費依契約約定起日給付，例如首筆資金入帳後的次月開始，每月支付 2 萬元。"
+  ],
+  [
+    "遺囑信託中，委託人、受託人與受益人依序是誰？",
+    [
+      "孫女、銀行、陳阿姨",
+      "陳阿姨、遺囑執行人、孫女",
+      "遺囑執行人、銀行、孫女",
+      "陳阿姨、同意擔任受託人的銀行、孫女"
+    ],
+    3,
+    "陳阿姨是立遺囑的委託人，銀行依約管理信託財產，孫女是接受教育費給付的受益人。"
+  ],
+  [
+    "哪一項做法符合案例的教育費給付安排？",
+    [
+      "立遺囑後立刻支付孫女學費",
+      "由孫女在陳阿姨生前提領安養信託的本金",
+      "陳阿姨身故後，銀行收到交付的遺產，再依遺囑安排分期給付",
+      "陳阿姨身故當天，由銀行立即把全部存款交給孫女"
+    ],
+    2,
+    "遺囑於陳阿姨身故時生效。銀行收到交付的信託財產後，可依遺囑約定給付，例如每學期憑繳費單支付學費。"
+  ],
+  [
+    "遺囑執行人和受託銀行如何分工？",
+    [
+      "執行人依遺囑辦理財產交付，銀行依約管理與給付",
+      "銀行交付遺產給執行人，執行人負責長期管理與給付",
+      "執行人自行變更受益人，銀行只保管遺囑",
+      "兩者都只負責通知孫女"
+    ],
+    0,
+    "遺囑執行人按遺囑辦理相關遺產事務並交付指定財產，銀行接手後依約管理及分期給付。"
+  ],
+  [
+    "如果 300 萬元都已交付安養信託，陳阿姨身故後，怎麼判斷孫女能用多少錢？",
+    [
+      "孫女一律可用原本的 300 萬元",
+      "用 300 萬元扣除一個月照護費即可",
+      "只要是孫女，就能領取所有餘額",
+      "先看安養信託餘額及契約約定的歸屬，再確認可依遺囑交付的遺產"
+    ],
+    3,
+    "安養期間可能已支付照護費。剩餘財產要按安養信託契約處理，再確認哪些財產可依遺囑交付信託。"
+  ]
+];
+const quiz = document.querySelector('#quiz');
+const questionList = document.querySelector('#questions');
+const results = document.querySelector('#results');
+const score = document.querySelector('#score');
+const review = document.querySelector('#review');
+const error = document.querySelector('#error');
+const progress = document.querySelector('progress');
+const progressText = document.querySelector('#progress-text');
+const letters = ['A', 'B', 'C', 'D'];
+
+function make(tag, content) {
+  const el = document.createElement(tag);
+  el.textContent = content;
+  return el;
+}
+
+questions.forEach(([prompt, options], index) => {
+  const group = document.createElement('fieldset');
+  group.append(make('legend', (index + 1) + '．' + prompt));
+  options.forEach((option, choice) => {
+    const input = document.createElement('input');
+    input.type = 'radio';
+    input.name = 'question-' + index;
+    input.value = choice;
+    input.required = true;
+    const label = make('label', letters[choice] + '．' + option);
+    label.prepend(input);
+    group.append(label);
+  });
+  questionList.append(group);
+});
+
+function updateProgress() {
+  const count = quiz.querySelectorAll('input:checked').length;
+  progress.value = count;
+  progressText.textContent = '已作答 ' + count + '／' + questions.length + ' 題';
+  error.hidden = true;
+}
+
+quiz.addEventListener('change', updateProgress);
+quiz.addEventListener('submit', event => {
+  event.preventDefault();
+  const data = new FormData(quiz);
+  const unanswered = questions.findIndex((question, index) => !data.has('question-' + index));
+  if (unanswered !== -1) {
+    const missing = questions.length - progress.value;
+    error.textContent = '還有 ' + missing + ' 題未作答。請先完成第 ' + (unanswered + 1) + ' 題。';
+    error.hidden = false;
+    questionList.children[unanswered].querySelector('input').focus();
+    return;
+  }
+
+  let correctCount = 0;
+  review.replaceChildren();
+  questions.forEach(([prompt, options, answer, explanation], index) => {
+    const choice = Number(data.get('question-' + index));
+    const correct = choice === answer;
+    correctCount += Number(correct);
+    const item = document.createElement('article');
+    item.className = 'review';
+    const feedback = make('p', (correct ? '答對了' : '答錯了') + '｜你的答案 ' + letters[choice] + '．' + options[choice]);
+    feedback.className = correct ? 'right' : 'wrong';
+    item.append(make('h3', (index + 1) + '．' + prompt), feedback,
+      make('p', '正確答案　' + letters[answer] + '．' + options[answer]), make('p', explanation));
+    review.append(item);
+  });
+  score.textContent = '答對 ' + correctCount + '／' + questions.length + ' 題';
+  quiz.hidden = true;
+  results.hidden = false;
+  score.focus();
+});
+
+document.querySelector('#retry').addEventListener('click', () => {
+  quiz.reset();
+  review.replaceChildren();
+  results.hidden = true;
+  quiz.hidden = false;
+  updateProgress();
+  document.querySelector('h1').focus();
+});
+
+progress.max = questions.length;
+updateProgress();
+quiz.hidden = false;
+</script>
+</body>
+</html>
