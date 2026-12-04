@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="以虛構情境練習編列退休收支，並試算通膨對未來生活費的影響。">
+<title>退休生活預算表</title>
+<style>
+:root{color-scheme:light;--ink:#172e29;--muted:#475e56;--green:#214b3f;--mint:#dff1e6;--paper:#f5f5ec;--white:#fff;--line:#d2ded5;--gold:#f5dfa7;--red:#922d23}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,"PingFang TC","Microsoft JhengHei",sans-serif}header{background:var(--green);color:var(--white);padding:44px 0 40px}.wrap{width:min(1080px,calc(100% - 36px));margin-inline:auto}h1,h2,h3,p{margin:0}h1{font-size:clamp(2.1rem,5vw,3.5rem);letter-spacing:.03em;line-height:1.16}header p{margin-top:14px;color:#e3f2eb}main{padding-block:26px 42px}section{margin-bottom:22px;background:var(--white);border:1px solid var(--line);border-radius:16px;padding:clamp(14px,3vw,25px)}h2{font-size:1.4rem;margin-bottom:7px}h3{font-size:1.07rem}.hint,footer{color:var(--muted);font-size:.92rem}.grid,.metrics{display:grid;gap:12px;margin-top:15px}.grid{grid-template-columns:repeat(5,minmax(0,1fr))}.metrics{grid-template-columns:repeat(3,minmax(0,1fr))}.metric{background:var(--mint);border-radius:12px;padding:15px;min-width:0}.metric:last-child{background:var(--gold)}.metric strong{font-size:clamp(1.16rem,2.8vw,1.72rem);display:block;overflow-wrap:anywhere;line-height:1.3}.negative{color:var(--red)}.label{display:block;margin-bottom:4px;font-weight:650}.actions{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin-top:15px}button,input,select{font:inherit}button{padding:8px 13px;border:1px solid var(--green);border-radius:8px;background:var(--white);color:var(--green);cursor:pointer;font-weight:650}button.primary{background:var(--green);color:var(--white)}button:hover{box-shadow:0 0 0 2px var(--mint)}:focus-visible{outline:3px solid #147d69;outline-offset:2px}input,select{width:100%;min-width:0;border:1px solid #9bac9f;border-radius:7px;background:var(--white);color:var(--ink);padding:7px 9px}input[aria-invalid=true]{border-color:var(--red)}[hidden]{display:none!important}.error{color:var(--red);margin-top:8px}.interval{font-variant-numeric:tabular-nums}.budget-group+.budget-group{margin-top:19px}.group-title{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:7px 10px;background:var(--mint);border-radius:8px;margin:12px 0 4px}.group-title span{font-size:.9rem;text-align:right;overflow-wrap:anywhere}table{border-collapse:collapse;width:100%;table-layout:fixed}th,td{text-align:left;padding:6px;vertical-align:middle;border-bottom:1px solid #e9eee8;overflow-wrap:anywhere}thead th{font-weight:650;font-size:.86rem;color:var(--muted)}tbody th{font-weight:500}td:last-child,th:last-child{text-align:right}.items col:first-child{width:36%}.items col:nth-child(2){width:24%}.items col:nth-child(3){width:19%}.items col:last-child{width:21%}.forecast col:first-child{width:20%}.forecast col:nth-child(2){width:12%}.forecast col:nth-child(n+3){width:34%}.forecast td:nth-child(n+3),.forecast th:nth-child(n+3){text-align:right}a{color:var(--green);text-underline-offset:3px}nav{margin:0 0 20px;display:flex;gap:10px 20px;flex-wrap:wrap}#status{min-height:1.5em;margin-top:6px}.print-only{display:none}
+@media(max-width:720px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.metrics{gap:7px}.metric{padding:10px;font-size:.86rem}.metric strong{font-size:1.05rem}.items{font-size:.9rem}.items input,.items select{padding-inline:4px}.items col:first-child{width:30%}.items col:nth-child(2){width:25%}.items col:nth-child(3){width:23%}.items col:last-child{width:22%}th,td{padding:5px 3px}}
+@media print{body,header,section{background:white;color:black}header{padding:0 0 10px}header p{color:black}.wrap{width:100%}main{padding-top:0}nav,.actions,#status,.budget-group input,.budget-group select{display:none}.print-only{display:inline}.grid{grid-template-columns:repeat(5,minmax(0,1fr))}section{padding:10px;margin-bottom:10px}h1{font-size:26px}h2{font-size:18px}.group-title,tr,.metric{break-inside:avoid}.group-title{break-after:avoid}thead{display:table-header-group}input{border:0;padding:0}input::-webkit-inner-spin-button{appearance:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>退休生活預算表</h1><p>用虛構案例編列退休收支，再看看物價上漲會如何影響生活費。</p></div></header>
+<main class="wrap">
+<nav aria-label="頁面段落"><a href="#setup">試算設定</a><a href="#budget">收支明細</a><a href="#forecast">通膨推估</a></nav>
+<section id="setup" aria-labelledby="setup-title">
+<h2 id="setup-title">試算設定</h2>
+<p class="hint">請以新臺幣填寫，金額可留空。草稿會保存在這個瀏覽器，可下載 CSV 或列印成 PDF 繳交。</p>
+<div class="grid">
+<label><span class="label">目前年齡</span><input id="age" type="number" min="0" max="120" step="1" value="30" required></label>
+<label><span class="label">預計退休年齡</span><input id="retire" type="number" min="0" max="120" step="1" value="65" required></label>
+<label><span class="label">退休後推估年數</span><input id="years" type="number" min="1" max="60" step="1" value="25" required></label>
+<label><span class="label">年通膨率（%）</span><input id="rate" type="number" min="0" max="20" step="0.01" value="2" required></label>
+<div><span class="label">距離退休</span><output id="until" class="interval" for="age retire"></output></div>
+</div>
+<p id="settings-error" class="error" hidden></p>
+<div class="actions"><button type="button" id="example">載入示範</button><button type="button" id="clear">清空重填</button><button type="button" id="csv" class="primary">下載 CSV</button><button type="button" id="print">列印／存成 PDF</button></div>
+<p id="status" role="status" class="hint"></p>
+</section>
+<section aria-labelledby="summary-title"><h2 id="summary-title">年度預算摘要</h2><div class="metrics">
+<div class="metric">全年收入<strong id="total-income" class="interval"></strong></div>
+<div class="metric">全年支出<strong id="total-expense" class="interval"></strong></div>
+<div class="metric" id="balance-card"><span id="balance-label">全年收支差額</span><strong id="balance" class="interval"></strong><span id="average" class="hint"></span></div>
+</div></section>
+<section id="budget" aria-labelledby="budget-title"><h2 id="budget-title">退休後收支明細</h2><p class="hint">填寫每期金額並選擇週期。每週按 52 期、每兩週按 26 期、每月按 12 期、每季按 4 期、每年按 1 期換算。</p><p id="amount-error" class="error" hidden></p><div id="groups"></div></section>
+<section id="forecast" aria-labelledby="forecast-title"><h2 id="forecast-title">退休後生活費與通膨</h2><p class="hint">把上方的全年支出視為目前物價下的金額，依設定的通膨率推算到退休第一年，再逐年累加。此表只推估支出。</p>
+<table class="forecast interval"><colgroup><col><col><col><col></colgroup><thead><tr><th scope="col">退休年次</th><th scope="col">年齡</th><th scope="col">當年支出</th><th scope="col">累計支出</th></tr></thead><tbody id="projection"></tbody></table></section>
+<footer>教學設計參考 <a href="https://www.spreadsheet123.com/ExcelTemplates/retirement-budget-planner.html">Spreadsheet123 的退休預算規劃概念</a>。</footer>
+</main>
+<noscript><p class="wrap">請啟用 JavaScript 以填寫及試算預算。</p></noscript>
+<script>
+'use strict';
+const byId = id => document.getElementById(id);
+const storageKey = 'lifeeducation-retirement-budget-v1';
+const currency = new Intl.NumberFormat('zh-TW', {style:'currency',currency:'TWD',maximumFractionDigits:0});
+const money = value => currency.format(Math.round(value) || 0);
+const periods = {weekly:['每週',52],biweekly:['每兩週',26],monthly:['每月',12],quarterly:['每季',4],yearly:['每年',1]};
+const groups = [
+  ['退休收入', [['年金','勞保或國民年金',18000],['退休金','勞退、職業退休金或商業年金',10000],['投資','利息與股息',24000,'yearly'],['租金','租金收入',0],['其他收入','兼職或其他收入',0]]],
+  ['居住與固定開銷', [['住屋','房租或房貸',9000],['水電','水電與瓦斯',1700],['通訊','網路與電話',800],['維修','房屋稅費、保險及維修',12000,'yearly']]],
+  ['日常與休閒', [['飲食','採買食材與外食',8500],['交通','交通與交通工具維護',1800],['個人','衣物與個人用品',1000],['休閒','旅遊、娛樂或學習',9000,'yearly']]],
+  ['健康與照顧', [['醫療','看診與藥品',1300],['保費','健保、醫療或長照保費',1900],['照顧','照顧服務與輔具',1500]]],
+  ['其他預留', [['家庭','家庭支持與人情支出',1200],['備用','臨時開銷預備金',2000]]]
+];
+const fields = ['age','retire','years','rate'].map(byId);
+const rowInputs = new Map();
+
+for (const [category, items] of groups) {
+  const container = document.createElement('div');
+  container.className = 'budget-group';
+  container.innerHTML = `<div class="group-title"><h3>${category}</h3><span></span></div>
+    <table class="items interval" aria-label="${category}"><colgroup><col><col><col><col></colgroup>
+    <thead><tr><th scope="col">項目</th><th scope="col">每期金額</th><th scope="col">週期</th><th scope="col">換算年額</th></tr></thead><tbody></tbody></table>`;
+  const subtotal = container.querySelector('.group-title span');
+  const body = container.querySelector('tbody');
+  for (const [key, label, , typicalPeriod = 'monthly'] of items) {
+    const row = body.insertRow();
+    row.innerHTML = `<th scope="row">${label}</th>
+      <td><input type="number" min="0" max="1000000000" step="1" inputmode="numeric" placeholder="0" aria-label="${label}每期金額"><span class="print-only"></span></td>
+      <td><select aria-label="${label}週期">${Object.entries(periods).map(([id,[name]]) => `<option value="${id}">${name}</option>`).join('')}</select><span class="print-only"></span></td><td></td>`;
+    const amount = row.querySelector('input');
+    const frequency = row.querySelector('select');
+    frequency.value = typicalPeriod;
+    rowInputs.set(key,{amount,frequency,subtotal,annual:row.cells[3],printValues:row.querySelectorAll('.print-only')});
+  }
+  byId('groups').append(container);
+}
+
+function snapshot() {
+  return {
+    settings: fields.map(input => input.value),
+    entries: Object.fromEntries([...rowInputs].map(([id,{amount,frequency}]) => [id,[amount.value,frequency.value]]))
+  };
+}
+
+function restore(data) {
+  fields.forEach((input,index) => { if (typeof data.settings?.[index] === 'string') input.value = data.settings[index]; });
+  for (const [id,{amount,frequency}] of rowInputs) {
+    const entry = data.entries?.[id];
+    if (Array.isArray(entry) && typeof entry[0] === 'string' && Object.hasOwn(periods,entry[1])) {
+      amount.value = entry[0];
+      frequency.value = entry[1];
+    }
+  }
+}
+
+function calculate() {
+  const [age,retire,years,rate] = fields.map(input => input.valueAsNumber);
+  const validSettings = fields.every(input => input.validity.valid) && retire >= age && retire + years - 1 <= 120;
+  fields.forEach(input => input.setAttribute('aria-invalid', String(!input.validity.valid || (input.id === 'retire' && retire < age) || (input.id === 'years' && retire + years - 1 > 120))));
+  const totals = groups.map(([,items]) => items.reduce((sum,[id]) => {
+    const {amount,frequency} = rowInputs.get(id);
+    return sum + (amount.validity.valid ? (amount.valueAsNumber || 0) * periods[frequency.value][1] : 0);
+  },0));
+  const validAmounts = [...rowInputs.values()].every(({amount}) => amount.validity.valid);
+  const [income,...expenses] = totals;
+  const expense = expenses.reduce((sum,total) => sum + total,0);
+  const balance = income - expense;
+  const forecast = [];
+  if (validSettings && validAmounts) {
+    let cumulative = 0;
+    for (let year = 0; year < years; year++) {
+      const annual = expense * (1 + rate / 100) ** (retire - age + year);
+      cumulative += annual;
+      forecast.push([year + 1,retire + year,annual,cumulative]);
+    }
+  }
+  return {age,retire,years,rate,totals,validSettings,validAmounts,income,expense,balance,forecast};
+}
+
+function render() {
+  const result = calculate();
+  const {age,retire,totals,validSettings,validAmounts,income,expense,balance,forecast} = result;
+  byId('until').textContent = validSettings ? `${retire - age} 年` : '—';
+  byId('settings-error').hidden = validSettings;
+  byId('settings-error').textContent = '請檢查設定。退休年齡須大於或等於目前年齡，推估年數為 1 至 60 年，最後一年年齡至多為 120 歲，通膨率為 0% 至 20%。';
+  byId('amount-error').hidden = validAmounts;
+  byId('amount-error').textContent = '請將標記的金額修正為 0 至 10 億元的整數，或清空該欄。';
+  byId('total-income').textContent = validAmounts ? money(income) : '—';
+  byId('total-expense').textContent = validAmounts ? money(expense) : '—';
+  byId('balance-label').textContent = validAmounts && balance !== 0 ? (balance < 0 ? '全年預算缺口' : '全年預算結餘') : '全年收支差額';
+  byId('balance').textContent = validAmounts ? money(Math.abs(balance)) : '—';
+  byId('balance').classList.toggle('negative',validAmounts && balance < 0);
+  byId('average').textContent = validAmounts ? `平均每月 ${money(Math.abs(balance) / 12)}` : '';
+  groups.forEach(([,items],index) => {
+    const groupValid = items.every(([id]) => rowInputs.get(id).amount.validity.valid);
+    for (const [id] of items) {
+      const {amount,frequency,subtotal,annual,printValues} = rowInputs.get(id);
+      amount.setAttribute('aria-invalid',String(!amount.validity.valid));
+      annual.textContent = amount.validity.valid ? money((amount.valueAsNumber || 0) * periods[frequency.value][1]) : '—';
+      subtotal.textContent = groupValid ? `全年小計 ${money(totals[index])}` : '全年小計 —';
+      printValues[0].textContent = amount.value || '0';
+      printValues[1].textContent = periods[frequency.value][0];
+    }
+  });
+  byId('projection').innerHTML = forecast.length ? forecast.map(([year,age,annual,cumulative]) =>
+    `<tr><th scope="row">第 ${year} 年</th><td>${age}</td><td>${money(annual)}</td><td>${money(cumulative)}</td></tr>`).join('') : '<tr><td colspan="4">完成有效的試算設定與金額後顯示。</td></tr>';
+  byId('csv').disabled = byId('print').disabled = !(validSettings && validAmounts);
+  return result;
+}
+
+function save(message = '草稿已儲存在此瀏覽器。') {
+  render();
+  try {
+    localStorage.setItem(storageKey, JSON.stringify(snapshot()));
+    byId('status').textContent = message;
+  } catch {
+    byId('status').textContent = '此瀏覽器無法儲存草稿，請先下載或列印。';
+  }
+}
+
+function setExample(loadExample) {
+  if (!confirm(loadExample ? '載入示範將覆蓋目前設定和金額。確定載入？' : '確定清空金額並還原試算設定？')) return;
+  restore({settings:loadExample ? ['50','65','25','2'] : ['30','65','25','2'],entries:Object.fromEntries(groups.flatMap(([,items]) =>
+    items.map(([key,,amount,period = 'monthly']) => [key,[loadExample ? String(amount) : '',period]])))});
+  save(loadExample ? '已載入示範，可以修改各項金額。' : '已清空金額並還原試算設定。');
+}
+
+function download() {
+  const {age,retire,years,rate,validSettings,validAmounts,income,expense,balance,forecast} = render();
+  if (!validSettings || !validAmounts) return;
+  const rows = [['退休生活預算表（新臺幣）'],['目前年齡',age],['退休年齡',retire],['距退休年數',retire-age],['推估年數',years],['年通膨率 (%)',rate],
+    ['全年收入',income],['全年支出',expense],['全年收支差額',balance],[],['類別','項目','每期金額','週期','換算年額']];
+  for (const [category,items] of groups) {
+    for (const [id,label] of items) {
+      const {amount,frequency} = rowInputs.get(id);
+      const [period,count] = periods[frequency.value];
+      rows.push([category,label,amount.value,period,(amount.valueAsNumber || 0) * count]);
+    }
+  }
+  rows.push([],['退休年次','年齡','當年支出','累計支出'],...forecast.map(([year,age,annual,cumulative]) => [year,age,Math.round(annual),Math.round(cumulative)]));
+  const csv = rows.map(row => row.map(value => typeof value === 'number' ? value : `"${String(value).replaceAll('"','""')}"`).join(',')).join('\r\n');
+  const url = URL.createObjectURL(new Blob(['\uFEFF',csv],{type:'text/csv;charset=utf-8'}));
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = '退休生活預算表.csv';
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url),1000);
+}
+
+try {
+  const draft = localStorage.getItem(storageKey);
+  if (draft) {
+    restore(JSON.parse(draft));
+    byId('status').textContent = '已讀取此瀏覽器的草稿。';
+  }
+} catch {
+  byId('status').textContent = '無法讀取此瀏覽器的草稿。';
+}
+document.querySelector('main').addEventListener('input',event => {
+  if (event.target.matches('input,select')) save();
+});
+byId('example').addEventListener('click',() => setExample(true));
+byId('clear').addEventListener('click',() => setExample(false));
+byId('csv').addEventListener('click',download);
+byId('print').addEventListener('click',() => window.print());
+render();
+</script>
+</body>
+</html>
