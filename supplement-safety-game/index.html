@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="七個高齡用藥情境，練習辨識保健食品與藥品的交互作用。">
+<title>用藥安全偵探｜高齡保健食品情境遊戲</title>
+<style>
+:root{color-scheme:light;--bg:#f2f0e8;--card:#fffdf8;--ink:#142f2c;--soft:#475f5a;--line:#cbd8d1;--green:#154a40;--leaf:#d9eadd;--warm:#f2d47e;--wrong:#8c3625;--wrong-bg:#fae7df}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,"PingFang TC","Microsoft JhengHei",sans-serif}button{font:inherit}button,a{-webkit-tap-highlight-color:transparent}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #237b68;outline-offset:4px}h1,h2,h3,p,blockquote{margin:0}h1,h2,h3{line-height:1.3;text-wrap:balance}a{color:var(--green);text-underline-offset:3px}.wrap{width:min(1060px,calc(100% - 36px));margin-inline:auto}.mast{background:var(--green);color:#fffdf2;padding:30px 0 52px}.mast .wrap{display:flex;align-items:end;justify-content:space-between;gap:18px}.mast h1{font-size:clamp(2.25rem,6vw,4.3rem);letter-spacing:.025em}.mast p{font-size:clamp(1rem,2.4vw,1.25rem);color:#e4f0e4;margin-top:8px}.cross{width:82px;aspect-ratio:1;border:1px solid #9dc3ad;border-radius:50%;display:grid;place-items:center;color:#f7db87;font-size:3rem;line-height:1;flex:none}.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(205px,255px);gap:18px;align-items:start;margin-top:-24px}.panel{background:var(--card);border:1px solid var(--line);border-radius:19px;padding:clamp(17px,3vw,30px);overflow-wrap:anywhere}.rail{padding:19px}.rail h2{font-size:1.12rem;margin-bottom:10px}.rail p{color:var(--soft);font-size:.94rem}.rail ol{padding-left:1.35rem;margin:0 0 12px}.rail li+li{margin-top:8px}.rail details{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}.rail details li{margin-top:6px}.rail ul{padding-left:1.16rem;margin-block:6px}.rail summary{cursor:pointer;font-weight:700}.progress{display:flex;justify-content:space-between;gap:10px;font-size:.91rem;color:var(--soft);font-weight:700;margin-bottom:9px}.track{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-bottom:21px}.track i{height:7px;background:#e0e8e3;border-radius:6px}.track .active{background:var(--warm)}.track .hit{background:#28765d}.track .miss{background:#b66343}.scene h2,.result h2{font-size:clamp(1.52rem,4vw,2.15rem)}.casebook{background:var(--leaf);border-left:4px solid #408069;border-radius:0 12px 12px 0;margin:13px 0 16px;padding:13px 15px}.casebook blockquote{font-weight:650}.facts{display:grid;grid-template-columns:1fr 1fr;gap:7px 12px;margin:11px 0 0}.facts div{min-width:0}.facts dt{font-size:.82rem;color:var(--soft);font-weight:700}.facts dd{margin:0;font-size:.94rem}.question{font-size:1.06rem;margin-bottom:8px}.options{display:grid;gap:7px}.option{width:100%;display:flex;align-items:start;gap:10px;text-align:left;background:#fff;border:1px solid #a6bbb1;border-radius:10px;padding:10px 12px;color:var(--ink);cursor:pointer}.option:hover:not(:disabled){background:var(--leaf);border-color:var(--green)}.option:disabled{opacity:1;cursor:default}.option b{background:#e9f0ea;color:var(--green);border-radius:6px;padding:0 7px;flex:none}.option.correct{background:#e0f1e6;border:2px solid #317459;padding:9px 11px}.option.chosen-wrong{background:var(--wrong-bg);border:2px solid #a84932;padding:9px 11px}.option .tag{margin-left:auto;font-size:.78rem;font-weight:750;align-self:center;flex:none}.feedback{margin-top:13px;padding:13px 15px;background:var(--leaf);border-radius:11px}.feedback.miss{background:var(--wrong-bg)}.feedback h3{font-size:1.06rem;margin-bottom:5px}.feedback p+p{margin-top:5px}.source{font-size:.89rem}.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}.primary,.secondary{border:1px solid var(--green);border-radius:9px;padding:8px 15px;cursor:pointer;font-weight:700}.primary{background:var(--green);color:white}.secondary{color:var(--green);background:var(--card)}.score{background:var(--leaf);border-radius:13px;margin:13px 0;padding:10px 16px;font-weight:700}.score strong{font-size:2rem;margin-left:8px}.result details{border-bottom:1px solid var(--line);padding:9px 0}.result summary{font-weight:700;cursor:pointer}.result details p{margin:7px 0}.reflection{margin-top:15px;background:#f8eed2;padding:12px;border-radius:10px}.reflection h3{font-size:1rem;margin-bottom:5px}.result .miss-label{color:var(--wrong)}footer{padding:18px 0 30px;color:var(--soft);font-size:.88rem}[hidden]{display:none!important}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.mast{padding-top:22px}.cross{width:55px;font-size:2.1rem}.rail{margin-bottom:0}.panel{border-radius:14px}}
+@media(max-width:400px){.facts{grid-template-columns:1fr}.option .tag{max-width:3em}}
+@media print{body,.mast,.panel{background:white;color:black}.mast{padding:12px 0 16px}.mast p{color:black}.wrap{width:100%}.cross,.rail,.actions,.track,.progress,footer,#scene{display:none!important}.layout{display:block;margin-top:0}.panel{padding:0;border:0}.result details{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header class="mast"><div class="wrap"><div><h1>用藥安全偵探</h1><p>高齡保健食品與藥品交互作用</p></div><span class="cross" aria-hidden="true">+</span></div></header>
+<main class="wrap layout">
+  <article class="panel" aria-label="情境遊戲">
+    <div class="progress"><span id="progress"></span><span id="points"></span></div>
+    <div id="track" class="track" aria-hidden="true"></div>
+    <div id="scene" class="scene">
+      <h2 id="case-title" tabindex="-1"></h2>
+      <div class="casebook"><blockquote id="quote"></blockquote><dl class="facts"><div><dt>目前用藥</dt><dd id="drug"></dd></div><div><dt>保健品或其他線索</dt><dd id="product"></dd></div></dl></div>
+      <h3 id="question" class="question"></h3>
+      <div id="options" class="options" role="group" aria-labelledby="question"></div>
+      <div id="feedback" class="feedback" hidden>
+        <h3 id="verdict" tabindex="-1"></h3><p id="why-choice"></p><p id="takeaway"></p><p id="case-sources" class="source"></p>
+      </div>
+      <div class="actions"><button id="next" class="primary" type="button" hidden>下一關</button></div>
+    </div>
+    <section id="result" class="result" hidden aria-labelledby="result-title">
+      <h2 id="result-title" tabindex="-1">完成闖關</h2>
+      <p id="final-score" class="score"></p>
+      <div id="review"></div>
+      <div class="reflection"><h3>兩人一組練習</h3><p>選一個案例，一人扮演長者，另一人用自己的話說明「我會先問什麼」和「下一步怎麼做」。交換角色後，用一句話請長者說回他的下一步，確認彼此理解一致。</p></div>
+      <div class="actions"><button id="restart" class="primary" type="button">重新挑戰</button><button id="print" class="secondary" type="button">列印／存成 PDF</button></div>
+    </section>
+    <noscript><p>請啟用 JavaScript 以開始遊戲。</p></noscript>
+  </article>
+  <aside class="panel rail" aria-labelledby="rules-title">
+    <h2 id="rules-title">遊戲玩法</h2>
+    <ol><li>讀長者的說法與用藥線索。</li><li>選出最安全的下一步。</li><li>讀解析，再前往下一關。</li></ol>
+    <p>共七關，每關答對得一分。完成後可回顧各題。</p>
+    <details><summary>帶去諮詢的資料</summary><ul><li>處方藥藥袋與自行買的成藥</li><li>保健品外盒或完整成分標示照片</li><li>實際用量、使用時間及有無不舒服</li></ul></details>
+  </aside>
+</main>
+<footer class="wrap">案例人物與對話均為虛構。個別用藥請把藥袋和產品標示交由醫師或藥師確認。</footer>
+<script>
+'use strict';
+const sources = {
+  ginkgo:['美國 NCCIH｜銀杏與藥物交互作用','https://www.nccih.nih.gov/health/providers/digest/herb-drug-interactions-science'],
+  statin:['臺大醫院藥劑部｜紅麴和降血脂藥','https://epaper.ntuh.gov.tw/health/202204/health_4.html'],
+  calcium:['MedlinePlus｜Levothyroxine 用藥資訊','https://medlineplus.gov/druginfo/meds/a682461.html'],
+  potassium:['MedlinePlus｜Spironolactone 用藥資訊','https://medlineplus.gov/druginfo/meds/a682627.html'],
+  herbal:['美國 NCCIH｜可能降低藥效的補充品','https://www.nccih.nih.gov/health/know-science/how-medications-and-supplements-can-interact/some-supplements-may-decrease-the-effects-of-medications'],
+  check:['美國 FDA｜合用藥品與營養補充品','https://www.fda.gov/consumers/consumer-updates/mixing-medications-and-dietary-supplements-can-endanger-your-health'],
+  bleed:['MedlinePlus｜消化道出血警訊','https://medlineplus.gov/ency/article/003133.htm'],
+  emergency:['內政部消防署｜119 緊急報案','https://www.nfa.gov.tw/cht/?code=list&ids=66']
+};
+
+const cases = [
+  {
+    title:'朋友推薦的銀杏', quote:'「朋友說銀杏是天然的，我跟早上的藥隔開吃就可以吧？」',
+    drug:'Warfarin（抗凝血藥）', product:'想開始吃銀杏葉萃取膠囊', question:'你會怎麼回應林阿姨？',
+    answer:1, options:[
+      ['先把銀杏排在睡前，跟早上的藥隔開','這個組合的出血風險並不能靠錯開時間排除。'],
+      ['先別開始吃銀杏，帶產品標示和藥袋詢問醫師或藥師','對，讓醫療人員確認成分和用藥後再決定。'],
+      ['試一週，沒有瘀青就繼續吃','沒有瘀青仍不能排除出血風險。']
+    ], takeaway:'銀杏葉萃取物與 warfarin 併用可能增加出血風險。維持原處方，新增保健品前先諮詢。', refs:['ginkgo']
+  },
+  {
+    title:'降血脂能加倍嗎？', quote:'「我已經在吃降血脂藥，配紅麴是不是效果更好？」',
+    drug:'Atorvastatin（statin 類降血脂藥）', product:'尚未開始吃紅麴膠囊', question:'對陳伯伯來說，哪個做法最合適？',
+    answer:2, options:[
+      ['把紅麴當加強版，每天和原本的藥一起吃','作用相近的成分疊加，可能增加副作用。'],
+      ['先停降血脂藥一週，把紅麴換進去','自行替換可能中斷原本的治療。'],
+      ['先不加紅麴，照原處方用藥，再詢問醫師或藥師','對，先確認必要性與合併使用的風險。']
+    ], takeaway:'部分紅麴產品的活性成分有類似 statin 的作用，併用可能提高肌肉相關副作用的風險。', refs:['statin']
+  },
+  {
+    title:'早餐前的兩顆錠', quote:'「我的藥跟鈣片都放在早餐旁邊，這樣才記得吃。」',
+    drug:'Levothyroxine（甲狀腺素）', product:'碳酸鈣錠，目前與甲狀腺素同時吃', question:'你會建議許阿姨怎麼處理服用時間？',
+    answer:0, options:[
+      ['帶藥袋和鈣片請藥師排時間，兩者至少間隔四小時','對，這一組有明確的間隔建議。'],
+      ['每天固定同時吃，就能維持吸收穩定','同時服用時，碳酸鈣可能影響甲狀腺素吸收。'],
+      ['跟其他保健品一樣，間隔三十分鐘就夠','三十分鐘不足以符合這一組合的建議。']
+    ], takeaway:'碳酸鈣和 levothyroxine 應至少相隔四小時。適用的間隔須看實際藥品和成分，由藥師協助安排。', refs:['calcium']
+  },
+  {
+    title:'低鈉鹽的成分表', quote:'「醫師說要少吃鹽，我換成低鈉鹽就比較好吧？」',
+    drug:'Spironolactone（保鉀型利尿劑）', product:'新的低鈉鹽成分表有氯化鉀', question:'看到成分表後，你會先做什麼？',
+    answer:1, options:[
+      ['可以換，低鈉就表示適合這個人','鈉含量低，依然可能含有需要留意的鉀。'],
+      ['暫不改用這款鹽，帶成分標示向醫師或藥師確認','對，這次要辨識的是含鉀代鹽。'],
+      ['照常換鹽，但在吃利尿劑的日子自己少吃一顆藥','自行改藥會干擾治療，也無法妥善處理高血鉀風險。']
+    ], takeaway:'Spironolactone 會保留鉀。自行加入含鉀代鹽或鉀補充品，可能增加高血鉀風險。', refs:['potassium']
+  },
+  {
+    title:'草本產品可能讓藥效變弱', quote:'「網路看到一款草本產品，我正在考慮買來試試看。」',
+    drug:'Cyclosporine（器官移植後使用的免疫抑制劑）', product:'含聖約翰草（金絲桃）的補充品', question:'你會怎麼跟葉伯伯討論？',
+    answer:2, options:[
+      ['先買小瓶，等下次抽血再提','開始吃之前就該確認，因為影響可能出現在下次追蹤之前。'],
+      ['早晚錯開吃，隔得夠久就安全','錯開時間不能解決影響藥物代謝的問題。'],
+      ['先別開始吃，聯絡移植照護團隊確認','對，維持原處方，讓移植團隊先評估產品。']
+    ], takeaway:'聖約翰草可能降低 cyclosporine 的濃度和藥效。對器官移植者而言，維持免疫抑制治療很重要。', refs:['herbal']
+  },
+  {
+    title:'只有瓶子正面照', quote:'「這個叫活力複方，我還有在吃心臟科的白色藥丸。可以一起吃嗎？」',
+    drug:'藥名、劑量及用法都還不清楚', product:'只有外盒正面照片，沒有成分表', question:'下一步怎麼做，才能得到可信的答案？',
+    answer:0, options:[
+      ['先不開始使用，找出藥袋和完整成分表，再一起請藥師核對','對，先確認處方藥、成藥及補充品實際用法，再判斷風險。'],
+      ['先把所有複方都列為永遠不能吃','目前資訊不足，拿到實際成分後才能判斷。'],
+      ['藥丸是白色的，先用照片猜藥名再決定','不同藥物可能有相似外觀。以藥袋和藥師核對比猜外觀可靠。']
+    ], takeaway:'諮詢時可帶藥袋、成藥、補充品包裝或完整背標照片，說明劑量、頻率及是否已經吃過。', refs:['check']
+  },
+  {
+    title:'突然吐血又頭暈', quote:'「我剛剛吐血，站起來又很暈。是不是坐一下就好？」',
+    drug:'Warfarin（抗凝血藥）', product:'近期開始吃銀杏葉膠囊', question:'此刻的第一步是什麼？',
+    answer:1, options:[
+      ['先打電話問藥局，等確定是哪個產品造成再就醫','吐血合併頭暈需要立即就醫，不能等到確定原因。'],
+      ['立即打 119，告知吐血、頭暈和正在使用抗凝血藥','對，優先呼救，並向救護人員說明用藥和補充品。'],
+      ['先自行調整抗凝血藥的用量，觀察到明天','自行調藥和等待可能延誤急症處置。']
+    ], takeaway:'吐血合併頭暈可能是消化道出血的警訊。救護處置優先，藥袋與產品資訊可在不延誤救護的情況下提供。', refs:['bleed','emergency']
+  }
+];
+
+const byId = id => document.getElementById(id);
+const letters = ['A','B','C'];
+let current = 0;
+let answers = [];
+let previouslyOpen = [];
+
+function renderProgress() {
+  const complete = current === cases.length;
+  byId('progress').textContent = complete ? `已完成 ${cases.length} 關` : `第 ${current + 1} 關／共 ${cases.length} 關`;
+  const points = answers.filter((choice,index) => choice === cases[index].answer).length;
+  byId('points').textContent = `得分 ${points}／${cases.length}`;
+  byId('track').replaceChildren(...cases.map((item,index) => {
+    const marker = document.createElement('i');
+    if (index < answers.length) marker.className = answers[index] === item.answer ? 'hit' : 'miss';
+    else if (index === current) marker.className = 'active';
+    return marker;
+  }));
+  return points;
+}
+
+function appendSources(container, refs) {
+  container.replaceChildren(document.createTextNode('資料來源　'));
+  refs.forEach((id,index) => {
+    if (index) container.append(document.createTextNode('、'));
+    const [label,url] = sources[id];
+    const link = document.createElement('a');
+    link.textContent = label;
+    link.href = url;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    container.append(link);
+  });
+}
+
+function showCase(focus) {
+  const item = cases[current];
+  byId('scene').hidden = false;
+  byId('result').hidden = true;
+  byId('feedback').hidden = true;
+  byId('next').hidden = true;
+  for (const [id,value] of Object.entries({'case-title':item.title,quote:item.quote,drug:item.drug,product:item.product,question:item.question})) byId(id).textContent = value;
+  byId('options').replaceChildren(...item.options.map(([label],index) => {
+    const button = document.createElement('button');
+    const letter = document.createElement('b');
+    button.className = 'option';
+    button.type = 'button';
+    letter.textContent = letters[index];
+    letter.setAttribute('aria-hidden','true');
+    button.append(letter,document.createTextNode(label));
+    button.addEventListener('click',() => choose(index));
+    return button;
+  }));
+  renderProgress();
+  if (focus) byId('case-title').focus();
+}
+
+function choose(index) {
+  if (answers.length !== current) return;
+  const item = cases[current];
+  answers.push(index);
+  const correct = index === item.answer;
+  [...byId('options').children].forEach((button,option) => {
+    button.disabled = true;
+    if (option !== item.answer && option !== index) return;
+    const isAnswer = option === item.answer;
+    button.classList.add(isAnswer ? 'correct' : 'chosen-wrong');
+    const tag = document.createElement('span');
+    tag.className = 'tag';
+    tag.textContent = isAnswer ? '正解' : '你的選擇';
+    button.append(tag);
+  });
+  byId('feedback').classList.toggle('miss',!correct);
+  byId('verdict').textContent = correct ? '答對了' : '再看一次這個風險';
+  byId('why-choice').textContent = item.options[index][1];
+  byId('takeaway').textContent = item.takeaway;
+  appendSources(byId('case-sources'),item.refs);
+  byId('feedback').hidden = false;
+  byId('next').textContent = current === cases.length - 1 ? '看闖關結果' : '下一關';
+  byId('next').hidden = false;
+  renderProgress();
+  byId('verdict').focus();
+}
+
+function showResult() {
+  byId('scene').hidden = true;
+  byId('result').hidden = false;
+  const score = document.createElement('strong');
+  score.textContent = `${renderProgress()}／${cases.length}`;
+  byId('final-score').replaceChildren(document.createTextNode('總得分'),score);
+  byId('review').replaceChildren(...cases.map((item,index) => {
+    const correct = answers[index] === item.answer;
+    const details = document.createElement('details');
+    details.open = !correct;
+    const title = document.createElement('summary');
+    title.textContent = `${index + 1}. ${item.title}（${correct ? '答對' : '複習'}）`;
+    if (!correct) title.className = 'miss-label';
+    const picked = document.createElement('p');
+    picked.textContent = `你的選擇　${item.options[answers[index]][0]}`;
+    const best = document.createElement('p');
+    best.textContent = `最合適的做法　${item.options[item.answer][0]}`;
+    const lesson = document.createElement('p');
+    lesson.textContent = item.takeaway;
+    const refs = document.createElement('p');
+    refs.className = 'source';
+    appendSources(refs,item.refs);
+    details.append(title,picked,best,lesson,refs);
+    return details;
+  }));
+  byId('result-title').focus();
+}
+
+byId('next').addEventListener('click',() => {
+  if (answers.length !== current + 1) return;
+  current++;
+  if (current === cases.length) showResult();
+  else showCase(true);
+});
+byId('restart').addEventListener('click',() => {
+  answers = [];
+  current = 0;
+  showCase(true);
+});
+byId('print').addEventListener('click',() => window.print());
+window.addEventListener('beforeprint',() => {
+  previouslyOpen = [...byId('review').children].map(details => details.open);
+  [...byId('review').children].forEach(details => { details.open = true; });
+});
+window.addEventListener('afterprint',() => {
+  [...byId('review').children].forEach((details,index) => { details.open = previouslyOpen[index]; });
+});
+showCase(false);
+</script>
+</body>
+</html>
